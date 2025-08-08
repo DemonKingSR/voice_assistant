@@ -1,0 +1,154 @@
+{% extends "base.html" %}
+{% block title %}PPT Voice Assistant{% endblock %}
+{% block content %}
+    <section class="hero text-center py-5">
+        <div class="position-relative">
+            <h1 class="display-4 fade-in-up genz-title">PPT Voice Assistant</h1>
+            <p class="lead fade-in-up genz-subtitle" style="animation-delay: 0.2s;">Control your presentations with the power of your voice.</p>
+            <a href="#upload-section" class="btn btn-success mt-3 fade-in-up" style="animation-delay: 0.4s;">Get Started Now</a>
+        </div>
+    </section>
+
+    <section id="features" class="py-5 text-center bg-light">
+        <div class="container">
+            <h2 class="section-title">Features</h2>
+            <div class="row mt-5">
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 feature-card">
+                        <div class="card-body">
+                            <h5 class="card-title">Voice Navigation</h5>
+                            <p class="card-text">Navigate slides effortlessly with commands like "next slide" or "go to slide 5."</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 feature-card">
+                        <div class="card-body">
+                            <h5 class="card-title">Smart Highlighting</h5>
+                            <p class="card-text">Draw attention to key points by highlighting titles, lines, or specific words with a simple voice command.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 feature-card">
+                        <div class="card-body">
+                            <h5 class="card-title">Text-to-Speech</h5>
+                            <p class="card-text">Have your slides read aloud with crystal-clear text-to-speech functionality.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="how-it-works" class="py-5 text-center">
+        <div class="container">
+            <h2 class="section-title">How It Works</h2>
+            <div class="row mt-5 text-center">
+                <div class="col-md-4">
+                    <div class="step">
+                        <h3>1. Upload</h3>
+                        <p>Upload your .ppt or .pptx file in the "Get Started" section below.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="step">
+                        <h3>2. Start</h3>
+                        <p>Click the "Start" button next to your file to launch the voice assistant.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="step">
+                        <h3>3. Command</h3>
+                        <p>Use voice commands like "next slide," "highlight title," or "read slide" to control your presentation.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="upload-section" class="py-5 bg-light">
+        <div class="container">
+            <h2 class="text-center section-title">Get Started</h2>
+            {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <div class="alert alert-info text-center">
+                    {{ messages[-1] }}
+                </div>
+            {% endif %}
+            {% endwith %}
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-body">
+                            <h4 class="card-title text-center">Upload Your Presentation</h4>
+                            <form action="{{ url_for('upload_file') }}" method="POST" enctype="multipart/form-data">
+                                <div class="mb-3">
+                                    <label for="file" class="form-label">PowerPoint File</label>
+                                    <input type="file" name="file" id="file" class="form-control" accept=".ppt, .pptx" required>
+                                </div>
+                                <button type="submit" class="btn btn-success w-100">Upload Now</button>
+                            </form>
+                        </div>
+                    </div>
+                    <div class="card mt-4">
+                        <div class="card-body">
+                            <h4 class="card-title text-center">Your Files</h4>
+                            <ul class="list-group list-group-flush">
+                                {% for file in files %}
+                                <li class="list-group-item d-flex justify-content-between align-items-center">
+                                    <span>{{ file }}</span>
+                                    <div>
+                                        <a href="{{ url_for('start_voice_assistant', filename=file) }}" class="btn btn-success btn-sm">Start</a>
+                                        <form action="{{ url_for('delete_file', filename=file) }}" method="POST" style="display: inline;">
+                                            <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                                        </form>
+                                    </div>
+                                </li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-body">
+                            <h4 class="text-center">Voice Assistant Chat</h4>
+                            <div id="chat-box">
+                                <div id="chat-messages"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="py-5 text-center">
+        <div class="container">
+            <h2 class="section-title">About Us</h2>
+            <p class="lead mt-3">We are a passionate team dedicated to revolutionizing how you interact with presentations. With the PPT Voice Assistant, we bring innovation, style, and simplicity to your fingertips—or rather, your voice!</p>
+        </div>
+    </section>
+
+    <script>
+        function updateChat() {
+            fetch('/get_chat_output')
+                .then(response => response.json())
+                .then(data => {
+                    const chatMessages = document.getElementById('chat-messages');
+                    chatMessages.innerHTML = '';
+                    data.messages.forEach(msg => {
+                        const p = document.createElement('p');
+                        p.textContent = msg;
+                        chatMessages.appendChild(p);
+                    });
+                    chatMessages.scrollTop = chatMessages.scrollHeight;
+                });
+        }
+        setInterval(updateChat, 2000);
+        document.addEventListener('DOMContentLoaded', updateChat);
+    </script>
+{% endblock %}

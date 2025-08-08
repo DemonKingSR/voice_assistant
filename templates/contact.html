@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Contact - PPT Voice Assistant{% endblock %}
+{% block content %}
+    <section class="py-5 text-center" style="background: url('{{ url_for('static', filename='img/contact-bg.jpg') }}') no-repeat center center; background-size: cover; color: #fff; position: relative;">
+        <div class="overlay" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.6);"></div>
+        <div class="position-relative">
+            <h1 class="fade-in-up">Contact Us</h1>
+            <div class="row justify-content-center mt-4">
+                <div class="col-md-6">
+                    <div class="card fade-in-up" style="border: none; border-radius: 20px; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15); animation-delay: 0.2s;">
+                        <div class="card-body p-4">
+                            <form>
+                                <div class="mb-3">
+                                    <label for="name" class="form-label">Name</label>
+                                    <input type="text" class="form-control" id="name" placeholder="Your Name">
+                                </div>
+                                <div class="mb-3">
+                                    <label for="email" class="form-label">Email</label>
+                                    <input type="email" class="form-control" id="email" placeholder="Your Email">
+                                </div>
+                                <div class="mb-3">
+                                    <label for="message" class="form-label">Message</label>
+                                    <textarea class="form-control" id="message" rows="4" placeholder="Your Message"></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-success w-100">Send Message</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <script>
+        document.querySelector('form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thanks for reaching out! (Demo mode—no real submission yet.)');
+        });
+    </script>
+{% endblock %}

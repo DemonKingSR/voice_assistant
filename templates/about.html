@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}About - PPT Voice Assistant{% endblock %}
+{% block content %}
+    <section class="py-5 text-center">
+        <h1 class="fade-in-up">About Us</h1>
+        <div class="row justify-content-center mt-4">
+            <div class="col-md-8">
+                <img src="{{ url_for('static', filename='img/team.jpg') }}" alt="Our Team" class="img-fluid rounded mb-4" style="max-height: 400px; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);">
+                <p class="lead fade-in-up" style="animation-delay: 0.2s;">We’re a passionate team revolutionizing how you interact with presentations. With PPT Voice Assistant, we bring innovation, style, and simplicity to your fingertips—or rather, your voice!</p>
+                <a href="{{ url_for('home') }}" class="btn btn-success mt-3 fade-in-up" style="animation-delay: 0.4s;">Try It Now</a>
+            </div>
+        </div>
+    </section>
+{% endblock %}

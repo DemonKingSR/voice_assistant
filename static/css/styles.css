@@ -1,0 +1,134 @@
+/* Professional Default Mode */
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #f8f9fa;
+    color: #343a40;
+    line-height: 1.7;
+    transition: all 0.5s ease;
+}
+
+.navbar {
+    background: #343a40;
+    padding: 1rem 2rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.navbar-brand {
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.nav-link {
+    font-size: 1rem;
+    color: #fff !important;
+    margin: 0 10px;
+    transition: color 0.3s ease;
+}
+
+.nav-link:hover {
+    color: #17a2b8 !important;
+}
+
+.hero {
+    background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('/static/img/hero.jpg') no-repeat center center;
+    background-size: cover;
+    color: #fff;
+    padding: 100px 0;
+}
+
+.section-title {
+    font-weight: 700;
+    color: #343a40;
+    margin-bottom: 40px;
+}
+
+.card {
+    border: none;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.feature-card {
+    background: #ffffff;
+}
+
+.step {
+    padding: 20px;
+}
+
+.step h3 {
+    color: #17a2b8;
+    font-weight: 600;
+}
+
+#chat-box {
+    height: 400px;
+    overflow-y: auto;
+    padding: 15px;
+    border: 1px solid #dee2e6;
+    border-radius: 10px;
+    background: #fff;
+}
+
+#chat-messages p {
+    margin: 0 0 10px 0;
+    padding: 10px;
+    background: #e9ecef;
+    border-radius: 8px;
+    font-size: 0.95rem;
+}
+
+.btn-success {
+    background-color: #17a2b8;
+    border: none;
+}
+
+.btn-success:hover {
+    background-color: #138496;
+}
+
+.footer {
+    background: #343a40;
+    color: #fff;
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in-up {
+    animation: fadeInUp 0.8s ease-out;
+}
+
+/* Gen Z Mode */
+.genz-mode {
+    background: linear-gradient(135deg, #ff6b6b, #4ecdc4, #45b7d1);
+    color: #fff;
+}
+
+.genz-mode .navbar {
+    background: linear-gradient(135deg, #ff00cc, #00ffcc);
+}
+
+.genz-mode h1, .genz-mode h2, .genz-mode h3, .genz-mode h4 {
+    font-family: 'Bungee', cursive;
+    color: #ffeb3b;
+    text-shadow: 3px 3px 6px #ff00cc;
+}
+
+.genz-mode .card {
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid #ff00cc;
+}
+
+.genz-mode #chat-messages p {
+    background: rgba(255, 0, 204, 0.3);
+    color: #fff;
+}

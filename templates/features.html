@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Features - PPT Voice Assistant{% endblock %}
+{% block content %}
+    <section class="py-5 text-center">
+        <h1 class="fade-in-up">Features</h1>
+        <div class="row mt-5">
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 fade-in-up" style="border: none; border-radius: 20px; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15); transition: transform 0.3s ease;">
+                    <img src="{{ url_for('static', filename='img/feature1.png') }}" alt="Voice Navigation" class="card-img-top mx-auto mt-4" style="max-width: 100px;">
+                    <div class="card-body">
+                        <h5 class="card-title">Voice Navigation</h5>
+                        <p class="card-text">Navigate slides effortlessly with commands like "next" or "go to slide 5."</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 fade-in-up" style="border: none; border-radius: 20px; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15); transition: transform 0.3s ease; animation-delay: 0.2s;">
+                    <img src="{{ url_for('static', filename='img/feature2.png') }}" alt="Highlighting" class="card-img-top mx-auto mt-4" style="max-width: 100px;">
+                    <div class="card-body">
+                        <h5 class="card-title">Smart Highlighting</h5>
+                        <p class="card-text">Highlight key points with a simple voice command.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 fade-in-up" style="border: none; border-radius: 20px; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15); transition: transform 0.3s ease; animation-delay: 0.4s;">
+                    <img src="{{ url_for('static', filename='img/feature3.png') }}" alt="Text-to-Speech" class="card-img-top mx-auto mt-4" style="max-width: 100px;">
+                    <div class="card-body">
+                        <h5 class="card-title">Text-to-Speech</h5>
+                        <p class="card-text">Hear your slides read aloud with crystal clarity.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <style>
+        .card:hover {
+            transform: translateY(-5px);
+        }
+    </style>
+{% endblock %}
